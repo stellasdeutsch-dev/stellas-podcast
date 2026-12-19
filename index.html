@@ -1,666 +1,163 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Немецкие подкасты под твой уровень · Stellas</title>
-<meta name="description" content="Шесть немецких подкастов от A2 до B2+ и задания к каждому: под дорогу, кофе, посуду и прогулку.">
-<meta property="og:title" content="Немецкие подкасты под твой уровень"><meta property="og:description" content="Шесть станций от A2 до B2+ и задания к каждой.">
-<meta name="theme-color" content="#FAFAF7"><link rel="icon" href="media/logo.webp">
-<link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Bagel Fat One';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/bagelfatone-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Onest';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'Onest';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-</style>
-<script defer src="assets/gsap-bundle.min.js"></script>
-<style>
-:root{
-  color-scheme: light;
-  --bg:#FAFAF7; --grid:#ECECE7; --card:#FFFFFF;
-  --ink:#1D1D1B; --ink2:#3B3B38; --mute:#8B8B85;
-  --coral:#FF6B5B; --coral2:#FF8B7D; --coral3:#FFE9E5;
-  --olive:#ECF0DA; --limep:#E2E9BA; --lime:#DDF35E; --limeline:#B9C86E;
-  --mint:#D3E6D6; --mint2:#EAF3EA; --sage:#838E83;
-  --indigo:#3F3BE0; --lav:#C6B6F3; --sky:#E1E8F3; --butter:#FDE8A2; --cyan:#EAF8F8;
-  --btn:#525A55; --chip:#EFEFEB; --frame:#3A2B35;
-  --gut:16px; --r:28px;
-  --f:'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --fun:'Bagel Fat One', 'Onest', system-ui, sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-width:none;-webkit-text-size-adjust:100%}
-html::-webkit-scrollbar{width:0;height:0}
-body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect x='3' y='3' width='50' height='50' rx='10' fill='none' stroke='%23ECECE6' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-size:56px 56px;-webkit-font-smoothing:antialiased}
-main{overflow-x:clip}
-img,svg,video,iframe{display:block;max-width:100%}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
-a{color:inherit}
-.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
-:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:10px}
-.tom{display:inline-block;position:relative;width:64px;aspect-ratio:1;flex:none}
-.tom svg{width:100%;height:100%;overflow:visible}
-.tom .tb{fill:var(--coral)}
-.tom .fc{fill:none;stroke:#141414;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
-.tom .k{fill:#141414;stroke:none}
-.tom .st{fill:#fff;stroke:none}
-.tom .ch{fill:#F2433F;opacity:.75;stroke:none}
-.tom.sh::after{content:"";position:absolute;left:14%;right:14%;bottom:-8%;height:7%;border-radius:50%;background:#6E6E68;opacity:.55;z-index:-1}
-.tom.mint .tb{fill:#C9DECB}
-.tom.lav .tb{fill:#D6C3EF}
-.topbar{position:sticky;top:0;z-index:50;background:#FAFAF7;border-bottom:1px solid #EEEEE9}
-.tb-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;height:58px;padding:0 0 0 var(--gut)}
-.brand{display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:900;letter-spacing:-.03em;font-size:21px;flex:none}
-.brand .tom{width:32px}
-.chips{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 30px),transparent);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 26px 0 4px;scroll-behavior:smooth;mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 30px),transparent)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;font-size:13px;line-height:1;padding:9px 12px;border-radius:99px;background:var(--chip);color:#55554F;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
-.chip.on{background:#141414;color:#fff}
-@media (min-width:900px){.topbar{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-}
-.rail{position:fixed;right:-6px;top:70px;bottom:14px;width:30px;z-index:60;pointer-events:none}
-.rail .trk{position:absolute;left:14px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--limeline) 0 5px,transparent 5px 9px)}
-.rail .fill{position:absolute;left:13px;top:0;width:4px;height:100%;border-radius:4px;background:var(--coral);transform-origin:top;transform:scaleY(0)}
-.rail .tk{position:absolute;left:10px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:1.6px solid var(--limeline);transition:background .3s,border-color .3s;scale:1}
-.rail .tk.on{background:var(--lime);border-color:#141414;scale:1.25}
-.rail .thumb{position:absolute;left:1px;top:0;width:28px;height:28px;margin-top:-14px;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab}
-.rail .thumb::before{content:"";position:absolute;inset:-12px}
-.rail .thumb .tom{width:28px}
-.rail.drag .thumb{cursor:grabbing}
-@media (min-width:900px){.rail{right:6px}
-}
-.mega{font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.92;font-size:clamp(32px,9.4vw,92px);margin:0 0 20px;color:#111}
-.hl{display:inline-block;padding:.02em .16em .06em;border-radius:.12em;rotate:-2deg;color:#fff;background:var(--indigo)}
-.hl.coral{background:var(--coral)}
-.hl.lime{background:var(--lime);color:#111}
-.hl.lav{background:var(--lav);color:#111}
-.lede{font-size:clamp(18px,4.6vw,23px);line-height:1.42;color:var(--ink2);margin:0 0 26px;max-width:40ch}
-.lede.sm{font-size:17px}
-p{margin:0 0 14px}
-.de{font-weight:700}
-.punch{font-weight:800;font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:24px 0 0;max-width:36ch}
-.punch::before{content:"";display:block;width:34px;height:4px;border-radius:4px;background:var(--coral);margin-bottom:12px}
-section.sec{padding:84px 0 40px;scroll-margin-top:56px;position:relative}
-.two{display:grid;gap:30px}
-@media (min-width:900px){.two{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
-.two.rev>:first-child{order:2}
-}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 24px;border-radius:14px;background:var(--btn);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:scale .2s,background .2s}
-.btn:active{scale:.97}
-.btn.coral{background:var(--coral)}
-.btn.ghost{background:transparent;color:#141414;box-shadow:inset 0 0 0 1.6px #141414}
-.btn.full{width:100%}
-.btn.sm{height:42px;padding:0 16px;font-size:15px;border-radius:12px}
-.say{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--coral);box-shadow:0 0 0 1.4px #EAEAE5;flex:none;transition:scale .2s,background .2s}
-.say .ic{width:17px;height:17px}
-.say.on{background:var(--coral);color:#fff;scale:1.1}
-.no-tts .say{display:none}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.phone{position:relative;width:100%;max-width:300px;aspect-ratio:9/19;border-radius:46px;background:var(--frame);padding:9px;box-shadow:inset 0 0 0 2px #5D4855,0 30px 50px -28px rgba(40,20,30,.45);flex:none}
-.phone::before{content:"";position:absolute;left:-3px;top:110px;width:3px;height:44px;border-radius:2px;background:#4A3842;box-shadow:0 60px 0 #4A3842}
-.scr{position:relative;height:100%;border-radius:38px;overflow:hidden;background:var(--mint2);display:flex;flex-direction:column}
-.scr::before{content:"";position:absolute;left:50%;top:9px;width:33%;height:25px;margin-left:-16.5%;border-radius:20px;background:#0E0E0E;z-index:3}
-.sbar{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 24px 0 28px;font-size:13px;font-weight:700;flex:none}
-.sbar i{display:inline-flex;gap:4px;align-items:center}
-.sbar i svg{width:16px;height:11px}
-.cbtn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;margin:auto 14px 12px;height:44px;border-radius:12px;background:var(--btn);color:#fff;font-size:14px;font-weight:600;flex:none}
-.homebar{width:36%;height:4px;border-radius:4px;background:#141414;margin:0 auto 8px;flex:none}
-.obar{display:flex;align-items:center;gap:10px;padding:8px 16px 4px;font-size:12px;font-weight:600}
-.obar .ic{width:18px;height:18px}
-.obar .prg{flex:1;height:7px;border-radius:7px;background:#fff;overflow:hidden}
-.obar .prg b{display:block;height:100%;border-radius:7px;background:var(--coral)}
-.hero{position:relative;padding:22px 0 30px}
-.hcard{position:relative;border-radius:var(--r);background:var(--olive);overflow:hidden;padding:20px 0 34px}
-.wordmark{position:relative;z-index:1;display:flex;justify-content:center;font-weight:900;font-size:min(25.5vw,250px);line-height:.8;letter-spacing:-.05em;color:#0E0E0E;margin:8px 0 0;user-select:none}
-.wordmark span{display:inline-block;animation:drop .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*70ms + .1s)}
-@keyframes drop{from{transform:translateY(-110%) rotate(-12deg)}to{transform:none}}
-.tri{position:absolute;z-index:0;left:50%;top:6px;width:min(30vw,250px);aspect-ratio:1;background:var(--lav);clip-path:polygon(50% 0,100% 100%,0 100%);translate:-8% 0;animation:tri 1.2s .5s both cubic-bezier(.3,1.4,.5,1)}
-@keyframes tri{from{transform:scale(.2) rotate(-40deg)}to{transform:none}}
-.doodle{position:absolute;z-index:2;fill:none;stroke:#111;stroke-width:3;stroke-linecap:round}
-.doodle path{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.1s 1s forwards ease-out}
-@keyframes draw{to{stroke-dashoffset:0}}
-.d1{left:4%;top:8%;width:52px}
-.d2{left:20%;top:40%;width:80px}
-.d3{right:5%;top:36%;width:58px}
-.hphone{position:relative;z-index:3;margin:-4% auto 0;width:min(60%,290px);rotate:-4deg;animation:rise 1.1s .35s both cubic-bezier(.2,1.3,.4,1)}
-@keyframes rise{from{transform:translateY(60%) rotate(8deg)}to{transform:none}}
-.hphone .phone{max-width:none}
-.stk{position:absolute;z-index:4;font-weight:900;text-transform:uppercase;color:#fff;background:var(--indigo);padding:6px 12px;font-size:clamp(14px,3.8vw,22px);letter-spacing:.02em;rotate:-24deg;border-radius:4px}
-.stk.s1{left:3%;top:66%;animation:pop .7s 1.3s both cubic-bezier(.3,1.8,.5,1)}
-.stk.s2{right:4%;top:40%;background:var(--lav);color:#2A2560;rotate:-12deg;font-weight:600;text-transform:none;border-radius:6px;animation:pop .7s 1.5s both cubic-bezier(.3,1.8,.5,1)}
-@keyframes pop{from{transform:scale(0) rotate(30deg)}to{transform:none}}
-.hmeta{display:grid;gap:18px;margin-top:26px}
-.hmeta h1{font-size:clamp(30px,8vw,64px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin:0}
-.hmeta h1 small{display:block;font-size:.42em;font-weight:500;letter-spacing:-.01em;color:#5D5D57;text-transform:uppercase;margin-bottom:10px}
-@media (min-width:900px){.hmeta{grid-template-columns:1.3fr 1fr;align-items:end}
-.hphone{width:300px;margin-top:-90px}
-}
-.story .phone{width:78vw;max-width:300px}
-.chat{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px 14px;overflow:hidden}
-.msg{max-width:88%;font-size:14px;line-height:1.35;padding:9px 12px;border-radius:16px 16px 16px 5px;background:#fff;margin:0;align-self:flex-start;transform-origin:0 100%}
-.msg.de{align-self:flex-end;background:var(--coral);color:#fff;border-radius:16px 16px 5px 16px;font-weight:600;transform-origin:100% 100%}
-.msg.de small{display:block;font-size:10px;font-weight:600;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
-.msg.me{display:flex;gap:8px;align-items:center;background:var(--limep)}
-.msg.me .tom{width:30px}
-.typing{align-self:flex-start;display:none;gap:4px;padding:12px 14px;border-radius:16px;background:#fff}
-.typing i{width:6px;height:6px;border-radius:50%;background:#B9B9B2;animation:tp 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}
-.typing i:nth-child(3){animation-delay:.3s}
-@keyframes tp{50%{transform:translateY(-4px);background:#555}}
-.js .chat .msg{display:none}
-.js .chat .msg.v{display:flex;flex-direction:column}
-.js .chat .msg.me.v{flex-direction:row}
-.js .chat.typingon .typing{display:flex}
-.dots{display:flex;justify-content:center;gap:7px;margin-top:2px}
-.dots i{width:8px;height:8px;border-radius:9px;background:#D7D7D0;transition:width .3s,background .3s}
-.dots i.on{width:24px;background:var(--coral)}
-.board{position:relative;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px #EEEEE8;padding:20px 16px 18px;overflow:hidden}
-.board.olive{background:var(--olive);box-shadow:none}
-.board.mint{background:var(--mint2);box-shadow:none}
-.board.cyan{background:var(--cyan);box-shadow:none}
-.sheet{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:center}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--coral) var(--p,0%),#E7E7E1 var(--p,0%))}
-input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:#E7E7E1}
-input[type=range]::-moz-range-progress{height:10px;border-radius:10px;background:var(--coral)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:var(--coral);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--coral);border:4px solid #fff}
-.ticks{display:grid;grid-template-columns:repeat(100,1fr);gap:1px;height:46px;align-items:end}
-.ticks i{background:var(--indigo);height:60%;border-radius:2px}
-.ticks i.t{background:var(--coral)}
-.ticks i.r{background:#141414;height:100%}
-.ticks i:nth-child(10n){height:85%}
-.calwrap{display:flex;justify-content:center}
-.calwrap .phone{max-width:330px}
-.note{display:flex;gap:12px;align-items:flex-start;border-radius:20px;padding:14px 16px;background:var(--butter);margin-top:14px;font-size:15px}
-.note .ic{width:22px;height:22px;margin-top:2px}
-.note.lav{background:#ECE5FB}
-.note.mint{background:var(--mint)}
-.cab{position:absolute;left:8px;right:8px;top:0;height:64px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #141414;display:grid;place-items:center;transition:translate .9s cubic-bezier(.5,1.3,.4,1)}
-.cab .tom{width:40px}
-.minis{display:grid;gap:10px;margin-top:22px}
-.mini{border-radius:20px;padding:16px;background:#fff;box-shadow:0 0 0 1px #EEEEE8;display:flex;gap:12px;align-items:center}
-.mini .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--limep);flex:none}
-.mini .ico .ic{width:22px;height:22px}
-.mini b{display:block;font-size:17px;letter-spacing:-.01em}
-.mini span{font-size:14px;color:var(--mute)}
-.mini .say{margin-left:auto}
-@media (min-width:600px){.minis{grid-template-columns:1fr 1fr}
-}
-.vtips{display:grid;gap:8px;margin-top:16px;padding:0;list-style:none}
-.vtips li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.vtips b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#141414;color:var(--lime);font-size:12px;flex:none}
-.qo{display:grid;gap:8px}
-.qo button{display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;border-radius:14px;background:#fff;font-size:17px;font-weight:600;text-align:left;transition:background .2s,color .2s}
-.qo button:disabled{opacity:1;cursor:default}
-.qo button:disabled{color:#1D1D1B}
-.qo button.ok{background:var(--coral);color:#fff!important}
-.qo button .ic{margin-left:auto;width:20px;height:20px}
-.qx{display:none;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:16px;background:#fff;font-size:15px;line-height:1.4}
-.qx.on{display:flex}
-.qx .tom{width:46px}
-.emos{display:flex;justify-content:space-around;align-items:flex-end;gap:6px;padding:18px 6px 8px}
-.emos .tom{width:18%;max-width:96px}
-.outro{padding:70px 0 40px}
-.ty{position:relative;border-radius:var(--r);background:var(--olive);padding:26px 20px 22px;overflow:hidden}
-.ty .big{font-weight:500;font-size:clamp(70px,23vw,230px);letter-spacing:-.045em;line-height:.85;color:#3A3A37;margin:60px 0 12px;text-transform:uppercase}
-.ty p.dan{font-size:17px;color:var(--ink2);max-width:34ch;margin-top:18px}
-.js .rv{transition:transform .8s cubic-bezier(.2,1,.3,1)}
-.js:not(.gs) .rv:not(.in){transform:translateY(34px)}
-.gs .rv{transition:none}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}
-  .doodle path{stroke-dashoffset:0}
-}
+<title>Немецкие подкасты по станциям</title><meta name="description" content="Подкасты на немецком от A2 до B2+ с заданиями">
+<link rel="icon" href="media/logo.webp"><style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/montserrat-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/montserratalternates-cyrillic-300.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/montserratalternates-latin-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/montserratalternates-cyrillic-400.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/montserratalternates-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/montserratalternates-cyrillic-500.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/montserratalternates-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/montserratalternates-cyrillic-600.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/montserratalternates-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/montserratalternates-cyrillic-700.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/montserratalternates-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--bg:#F2F5FA;--card:#fff;--ink:#2E3038;--ink2:#4B4F59;--mute:#6F7480;--line:#E3E8F1;--blue:#5E8DF0;--blue-d:#3460CF;--blue2:#8EAEF4;--blue3:#C8D7FA;--blue4:#E6EDFD;--yel:#F6C445;--yel-d:#D6961A;--yel-ink:#6A4800;--dark:#2A2B31;--sh:0 30px 60px -32px rgba(52,86,160,.35),0 2px 6px rgba(52,86,160,.05);--f:'Montserrat Alternates',system-ui,sans-serif;--fh:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink2);font:400 15px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+main{overflow-x:clip;position:relative;z-index:1}img,video{display:block;max-width:100%}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+section{position:relative;padding:40px 0}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.bgfx{position:fixed;inset:0;pointer-events:none;overflow:hidden}.bgfx i{position:absolute;border-radius:50%}
+.bgfx .g1{width:70vmax;height:70vmax;left:-30vmax;top:-20vmax;background:radial-gradient(closest-side,rgba(200,215,250,.75),transparent)}
+.bgfx .g2{width:60vmax;height:60vmax;right:-28vmax;bottom:-18vmax;background:radial-gradient(closest-side,rgba(214,226,252,.9),transparent)}
+.ghostL{position:absolute;font:900 clamp(110px,34vw,380px)/.8 var(--fh);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(94,141,240,.22);pointer-events:none;user-select:none;white-space:nowrap;top:0;left:-4vw}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(242,245,250,.95);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}.brand img{width:28px;height:28px;border-radius:8px;transition:rotate .3s}.brand:hover img{rotate:-12deg}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:15px;padding:15px 24px;min-height:48px;text-decoration:none;font:600 14px/1.2 var(--f);color:var(--yel-ink);background:linear-gradient(180deg,#FAD873,#F2B42C);box-shadow:0 5px 0 var(--yel-d),0 20px 30px -14px rgba(239,175,39,.75);transition:translate .15s,box-shadow .15s}
+.btn:hover{translate:0 -2px}.btn:active{translate:0 3px;box-shadow:0 2px 0 var(--yel-d)}
+.btn.sm{padding:9px 14px;min-height:38px;font-size:12.5px;box-shadow:0 3px 0 var(--yel-d)}
+.btn.blue{color:#fff;background:linear-gradient(180deg,#6B95F3,#3F6BE0);box-shadow:0 5px 0 #3050A8}
+h1,h2,h3,p{margin:0}
+.h2{font:600 clamp(25px,6.6vw,42px)/1.18 var(--f);color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}.h2 .bl{color:var(--blue-d)}.h2 .wd{display:inline-block}
+.lede{color:var(--mute);max-width:46ch;margin-bottom:18px}
+.center{text-align:center}.center .lede{margin-inline:auto}
 
-/* page */
-html{overflow-x:clip}
-h1,h2,h3,p,summary,label{overflow-wrap:break-word;text-wrap:pretty}
-a{text-decoration:none}
-.mega{text-transform:none;font-size:clamp(34px,9.6vw,76px);line-height:1;text-wrap:balance}
-.lede{max-width:none}.lede.sm{margin-bottom:20px}
-.punch{max-width:none}.punch::before{content:none}
-.brand{font-size:20px}.brand img{width:32px;height:32px;border-radius:50%}
-.tb-in{padding-right:var(--gut);justify-content:space-between}
-.chips{overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none;gap:5px}
-.chip.w{display:none}.chip{padding:10px 11px}
-@media (min-width:760px){.chip.w{display:block}.chip{padding:10px 13px}}
-@media (max-width:350px){.chip{padding:9px 8px;font-size:12px}}
-.hcard{padding-bottom:0}
-.wordmark{font-size:min(29vw,260px);line-height:1}
-.stk{text-transform:none}
-.hphone{margin-bottom:-58%;margin-top:-2%;width:min(62%,290px)}
-.hmeta{margin-top:22px}
-.play{display:flex;flex-direction:column;gap:12px;padding:8px 18px 0;flex:1}
-.pcov{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--mint)}
-.pcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hplay .pcov img{opacity:0;transition:opacity .5s}#hplay .pcov img.on,#hplay .pcov img:first-child:nth-last-child(3):not(.off){opacity:1}
-.pnm{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.02em;line-height:1.15}
-.lv{display:inline-grid;place-items:center;height:28px;padding:0 10px;border-radius:99px;background:#141414;color:var(--lime);font-size:13px;font-weight:800;white-space:nowrap;flex:none}
-.pbar{height:6px;border-radius:6px;background:#fff;overflow:hidden}.pbar b{display:block;height:100%;width:38%;border-radius:6px;background:var(--coral)}
-.pctl{display:flex;align-items:center;justify-content:center;gap:22px}.pctl .ic{width:22px;height:22px}
-.pctl span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--coral);color:#fff}.pctl span .ic{fill:#fff;margin-left:3px}
-.duse{font-size:14px;line-height:1.35;margin:0;color:var(--ink2)}
-/* story: one phone at a time, three on wide screens */
-.story3{display:grid;justify-items:center;gap:18px}
-.story .phone{width:100%;max-width:300px;display:none}.story .phone.cur{display:block}
-.chat{justify-content:flex-start}.dots{margin-top:18px}
-@media (min-width:760px){.story3{grid-template-columns:repeat(3,1fr)}.story .phone{display:block}.story .dots,.story button.cbtn{display:none}.story .scr>.homebar{margin-top:auto}.story .cbtn+.homebar{margin-top:0}.story button.cbtn+.homebar{margin-top:auto}}
-/* line */
-.tram{position:relative;padding-top:70px}
-.cab{width:54px;height:54px;left:calc((var(--s,2) + .5)*100%/6);margin-left:-27px;transition:left .8s cubic-bezier(.4,1.25,.4,1)}
-.rails{position:absolute;left:8.33%;right:8.33%;top:82px;height:4px;border-radius:4px;background:var(--limeline)}
-.stops{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
-.stops button{display:grid;justify-items:center;gap:8px;min-height:56px;align-content:start;font-size:13px;font-weight:700;padding-top:2px;border-radius:12px}
-.stops i{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--limeline);transition:border-color .25s,scale .25s}
-.stops button[aria-pressed=true] i{border-color:var(--coral);scale:1.15}
-.sdet{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin-top:12px;min-height:96px}
-.cov{width:72px;height:72px;border-radius:16px;object-fit:cover;flex:none}.nocov{display:grid;place-items:center;background:var(--mint)}.nocov .tom{width:52px}
-.sdet b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.02em}.sdet span.u{font-size:15px;color:var(--ink2);line-height:1.35;display:block;margin-top:4px}
-.ask{font-weight:700;margin:18px 0 10px}
-.qo button{height:auto;min-height:54px;padding:12px 16px;line-height:1.25}
-.qo button.ok{background:var(--btn)}
-.qx .tom{width:44px}.qx a,.faq a{color:var(--indigo);font-weight:700}
-/* list */
-.total{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:18px}.total .tom{width:42px}
-.total .prg{flex:1;height:10px;border-radius:10px;background:#E7E7E1;overflow:hidden}.total .prg b{display:block;height:100%;width:100%;border-radius:10px;background:var(--coral);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s}
-.pcs{display:grid;gap:14px}
-@media (min-width:760px){.pcs{grid-template-columns:1fr 1fr}}@media (min-width:1100px){.pcs{grid-template-columns:repeat(3,1fr)}}
-.pc{background:#fff;border-radius:24px;padding:16px;box-shadow:0 0 0 1px #EEEEE8;display:flex;flex-direction:column;gap:12px;scroll-margin-top:76px}
-.pch{display:flex;gap:12px;align-items:flex-start}.pct{flex:1;min-width:0}
-.pc .cov{width:84px;height:84px}.pc .nocov .tom{width:60px}
-.pc h3{margin:8px 0 0;font-size:20px;line-height:1.12;letter-spacing:-.025em;hyphens:manual}
-.by{font-size:13px;color:#6F6F69;margin:3px 0 0;line-height:1.3}.use{margin:0;font-size:16px;color:var(--ink2)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.deed{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:99px;background:var(--limep);font-size:13px;font-weight:600;white-space:nowrap}
-.cks{display:grid;gap:4px;margin-top:auto}
-.ck{position:relative;display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 10px;border-radius:14px;background:#F6F6F2;font-size:15px;line-height:1.3;cursor:pointer;transition:background .2s}
-.ck input{position:absolute;opacity:0;width:24px;height:24px;margin:0;cursor:pointer}
-.bx{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1.8px #A9A9A1;color:#fff;flex:none;transition:background .2s,box-shadow .2s}.bx .ic{width:15px;height:15px;stroke-width:3;opacity:0}
-.ck input:checked+.bx{background:var(--coral);box-shadow:none}.ck input:checked+.bx .ic{opacity:1}.ck input:focus-visible+.bx{outline:3px solid var(--indigo);outline-offset:2px}
-.ck:has(input:checked){background:var(--olive)}
-/* sheet */
-ol.vtips{margin:0 0 22px}.vtips li{font-size:18px;line-height:1.4}.vtips b{width:32px;height:32px;font-size:14px}
-.fl1{display:block;margin:18px 0 8px}.board>.fl1:first-child{margin-top:0}
-#note textarea,#note input[type=text]{font:inherit;width:100%;min-width:0;border:0;border-radius:14px;background:#fff;padding:12px 14px;color:var(--ink);outline-offset:0;transition:box-shadow .2s}
-#note textarea{resize:vertical;display:block}.w5{display:grid;grid-template-columns:1fr 1fr;gap:8px}.w5 input:last-child{grid-column:1/-1}
-.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px}.f3 .ck{background:#fff;padding:8px;gap:7px;font-size:14px}
-/* deeds */
-.minis.one{grid-template-columns:1fr;margin-top:0}.mini{text-align:left;width:100%;transition:background .2s,box-shadow .2s}.mini span>span{display:block;line-height:1.35;color:#6F6F69}
-.mini[aria-pressed=true]{background:var(--olive);box-shadow:0 0 0 2px #141414}.mini[aria-pressed=true] span>span{color:var(--ink2)}
-/* words */
-.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.mh b{font-size:20px;letter-spacing:-.02em}.mh span{font-size:14px;color:#6F6F69}
-.nl{display:grid;gap:6px;margin-bottom:14px}.nl div{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-radius:12px;background:#fff;padding:8px 14px;font-size:16px;overflow-wrap:anywhere}
-.nl .w{font-weight:700}.nl em{font-style:normal;font-size:13px;font-weight:500;color:#6F6F69;text-align:right}
-.nl.done{grid-template-columns:1fr 1fr}.nl.done .w{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:76px}.nl.done .w em{text-align:left}.nl.done .w:nth-child(5){grid-column:1/-1}.nl.done .g{background:var(--limep);font-size:14px;grid-column:1/-1}
-/* platform */
-.mok{display:flex;justify-content:center}.mok img{width:min(74%,320px);height:auto}
-.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}.stats3 div{background:#fff;border-radius:18px;padding:14px 12px;box-shadow:0 0 0 1px #EEEEE8}.stats3 b{display:block;font-size:clamp(22px,6vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.1}.stats3 span{font-size:13px;color:#6F6F69;line-height:1.3;display:block;margin-top:4px}
-@media (max-width:899px){#platform .two>:first-child{order:2}}
-.chs{display:grid;gap:26px}@media (min-width:760px){.chs{grid-template-columns:1fr 1fr;gap:30px 24px}}
-.bw,.rvw{display:block;width:100%;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E6E6E0;cursor:zoom-in;transition:translate .25s,box-shadow .25s}.bw img,.rvw img{width:100%;height:auto}
-.cht{display:flex;gap:12px;margin-top:14px}.cht .num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;font-weight:900;line-height:1;flex:none}.cht h3{margin:4px 0;font-size:20px;line-height:1.2;letter-spacing:-.02em}.cht p{margin:0;color:var(--ink2)}
-.exam{display:flex;gap:16px;align-items:center;margin-top:30px;padding:20px 18px;border-radius:var(--r);background:var(--sky)}.exam .tom{width:72px}.exam h3{margin:0 0 4px;font-size:21px;line-height:1.2;letter-spacing:-.02em}.exam p{margin:0}
-.revs{display:grid;gap:16px;align-items:start}.rvw{background:#0F1A24}
-@media (min-width:760px){.revs{grid-template-columns:1.35fr 1fr}}
-.prices{display:grid;gap:22px}@media (min-width:760px){.prices{grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}}
-.pr{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);padding:22px 18px 18px;box-shadow:0 0 0 1px #E6E6E0}.pr.best{background:var(--olive);box-shadow:0 0 0 2px #141414}
-.pr h3{margin:0;font-size:20px}.am{font-size:44px;font-weight:900;letter-spacing:-.045em;line-height:1.15}.am s{font-size:22px;font-weight:600;color:#6F6F69;letter-spacing:-.02em}
-.pr ul{list-style:none;margin:12px 0 20px;padding:0;display:grid;gap:8px;font-size:16px;line-height:1.35}.pr li{display:flex;gap:9px}.pr li .ic{margin-top:2px;color:var(--coral);stroke-width:3}.pr .btn{margin-top:auto;padding:0 12px}
-.fl2{position:absolute;top:-13px;right:16px;display:grid;place-items:center;height:28px;padding:0 12px;border-radius:99px;background:#141414;color:var(--lime);font-size:13px;font-weight:700}
-.faq{display:grid;gap:8px;margin-top:34px}.faq details{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #EEEEE8;transition:background .2s}.faq summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;font-weight:700;font-size:18px;line-height:1.3;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary .ic{transition:rotate .25s}.faq details[open] summary .ic{rotate:90deg}.faq p{margin:0;padding:0 18px 18px;color:var(--ink2)}
-.ty .big{text-transform:none;font-size:clamp(64px,19vw,200px);margin:44px 0 6px;white-space:nowrap}.ty p.dan{max-width:none;margin:0 0 20px;font-size:clamp(19px,4.8vw,26px);line-height:1.4}
-.outro{padding-bottom:20px}.foot2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0 26px}.tl1{display:inline-flex;gap:8px;align-items:center;font-weight:600;min-height:44px;transition:color .2s}
-dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:94vh}dialog::backdrop{background:rgba(20,20,20,.72)}dialog img{max-width:100%;max-height:90vh;width:auto;height:auto;border-radius:14px;margin:auto}
-#lbx{position:fixed;right:14px;top:14px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;z-index:2}#lbx .ic{width:22px;height:22px}
-.btn{transition:scale .2s,background .2s,color .2s}
-@media (hover:hover){
-.btn:hover{background:#3D4440}.btn.coral:hover{background:#E9503F}.btn.ghost:hover{background:#141414;color:#fff}
-.chip:hover{background:#141414;color:#fff}.brand:hover,.tl1:hover,.qx a:hover{color:var(--coral)}.say:hover{background:var(--coral);color:#fff}.cbtn{transition:background .2s}.cbtn:hover{background:#3D4440}
-.stops button:hover i{border-color:var(--coral)}.qo button:hover{background:var(--limep)}.qo button.ok:hover{background:#3D4440}.ck:hover{background:var(--limep)!important}.mini:hover{background:var(--limep)}
-.pc,.pr,.exam{transition:box-shadow .25s}.pc:hover,.pr:hover{box-shadow:0 0 0 2px var(--limeline)}.bw:hover,.rvw:hover{translate:0 -4px;box-shadow:0 0 0 2px var(--coral)}.faq details:hover{background:var(--olive)}#lbx:hover{background:var(--coral);color:#fff}#note textarea:hover,#note input[type=text]:hover{box-shadow:0 0 0 2px var(--limeline)}}
+.hero{padding:18px 0 34px}
+.hgrid{display:grid;gap:16px;position:relative}
+.hero h1{font:900 clamp(34px,10vw,60px)/1 var(--fh);color:var(--ink);letter-spacing:-.02em;text-align:center}
+.hero h1 span{display:block;color:var(--blue-d)}
+.hsub{text-align:center;margin:10px auto 16px;max-width:32ch;font-weight:500}
+.cta{display:flex;justify-content:center}
+.board{position:relative;background:linear-gradient(160deg,#2F4D93,#203A78);border-radius:24px;padding:14px 14px 12px;color:#fff;box-shadow:0 40px 70px -34px rgba(32,58,120,.75)}
+.bh{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--fh);color:#C9D8FA;padding:0 4px 9px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brow{display:grid;grid-template-columns:50px 40px 1fr 42px;gap:9px;align-items:center;padding:9px 2px;border-bottom:1px dashed rgba(255,255,255,.14)}.brow:last-child{border:0}
+.brow time{font:700 14px var(--fh)}.brow img{width:40px;height:40px;border-radius:9px}
+.brow b{font:700 14px/1.25 var(--fh);min-width:0}.brow small{display:block;font:500 11.5px var(--f);color:#C9D8FA}
+.g{display:grid;place-items:center;width:42px;height:38px;border-radius:11px;background:#fff;color:#203A78;font:800 15px var(--fh)}
+.g.fl{animation:flap .6s cubic-bezier(.3,.7,.3,1.4)}
+@keyframes flap{45%{transform:rotateX(90deg)}55%{transform:rotateX(-90deg)}}
+.radio{display:block;width:150px;height:96px;margin:0 auto -4px;overflow:visible}
+.radio .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.radio .w{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;animation:wave 1.6s ease-in-out infinite}.radio .w2{animation-delay:.3s}
+@keyframes wave{50%{opacity:.15;transform:translateY(-3px)}}
+.radio .body{transform-box:fill-box;transform-origin:50% 100%;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(1.6deg)}}
+@media(min-width:800px){.hero{min-height:calc(100svh - 56px);display:flex;align-items:center}.hero .wrap{width:100%}.hgrid{grid-template-columns:1fr 1fr;align-items:center;gap:40px}}
 
-.pc,.pcs>*{min-width:0}
-@media (max-width:350px){.brand{font-size:0}.pc .cov{width:60px;height:60px}.pc .nocov .tom{width:42px}.pc h3{font-size:17px}.pch{gap:9px}.pc{padding:13px}.f3{grid-template-columns:1fr}}
-.mega{line-height:1.14}
-.mini b{color:var(--ink)}
-@media (min-width:600px){.hphone{margin-bottom:-300px}}
-@media (min-width:900px){.hphone{margin-top:-50px;margin-bottom:-330px}}
+.line{position:relative;display:grid;gap:7px;margin:0 0 12px;padding-left:40px}
+.rail{position:absolute;left:11px;top:18px;bottom:18px;width:6px;border-radius:6px;background:var(--blue3)}
+.rail i{position:absolute;inset:0;border-radius:6px;background:var(--blue-d);transform-origin:50% 0;transform:scaleY(0)}
+.train{position:absolute;left:-1px;top:2px;width:30px;height:32px}
+.st{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#fff;border-radius:14px;padding:8px 12px;min-height:44px;box-shadow:0 10px 22px -18px rgba(52,86,160,.7);transition:translate .2s,background .2s}
+.st:hover{translate:4px 0;background:var(--blue4)}
+.st em{font:800 13px var(--fh);font-style:normal;color:var(--blue-d);min-width:44px}.st span{font:600 13.5px/1.25 var(--fh);color:var(--ink)}
+.st[aria-pressed=true]{background:var(--dark)}.st[aria-pressed=true] span{color:#fff}.st[aria-pressed=true] em{color:var(--yel)}
+.det{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px;box-shadow:var(--sh);min-height:120px}
+.det img,.det .dw{width:72px;height:72px;border-radius:14px}.det .dw{display:grid;place-items:center;background:var(--blue-d);color:#fff;font:800 22px var(--fh)}
+.det b{font:700 15px var(--fh);color:var(--ink)}.det p{font-size:13.5px;line-height:1.45}
+@media(min-width:800px){.stg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}}
 
+.noise{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.fw{position:relative;height:48px;perspective:400px}
+.fw span{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;text-align:center;font:600 12.5px/1.2 var(--fh)}
+.fw .a{background:#E2E7EF;color:var(--mute);opacity:0}.fw .b{background:var(--dark);color:#fff}
+.story{max-width:620px;margin:0 auto;text-align:center}
+.story p{margin-top:8px}
+
+.phone{position:relative;width:min(260px,70vw);aspect-ratio:1200/2460;margin:0 auto;container-type:inline-size}
+.phone>img{width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(30,40,70,.3))}
+.scr{position:absolute;left:3.9%;width:92.3%;top:8.2%;bottom:1.5%;background:#fff;border-radius:0 0 11cqw 11cqw;overflow:hidden}
+.pane{position:absolute;inset:0;padding:5cqw 4cqw;display:flex;flex-direction:column;gap:4cqw;background:#fff;transition:transform .55s cubic-bezier(.3,.8,.2,1),opacity .55s}
+.pane h3{font:700 7cqw/1.2 var(--fh);color:var(--ink)}.pane img{width:100%;border-radius:2cqw;border:1px solid var(--line)}
+.pane:not(.on){opacity:0;transform:translateX(100%)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{border:0;border-radius:99px;background:#fff;padding:9px 15px;min-height:40px;font:600 12.5px var(--f);color:var(--ink2);box-shadow:0 8px 18px -12px rgba(52,86,160,.6);transition:translate .15s,background .2s}
+.chip:hover{translate:0 -2px;background:var(--blue4)}.chip[aria-pressed=true]{background:var(--blue-d);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.num{background:#fff;border-radius:16px;padding:12px 4px;text-align:center;box-shadow:var(--sh)}
+.num b{display:block;font:800 clamp(21px,6vw,34px)/1 var(--fh);color:var(--blue-d);font-variant-numeric:tabular-nums}.num span{display:block;margin-top:5px;font-size:11px;line-height:1.3;color:var(--mute)}
+@media(min-width:800px){.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.dgrid .story{text-align:left}}
+
+.gl{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:16px}
+.gl .chip{display:flex;align-items:center;gap:7px}.gl .chip i{font:800 11px var(--fh);font-style:normal;background:var(--yel);color:var(--dark);border-radius:6px;padding:2px 6px}
+.gphone{position:relative;width:min(232px,64vw);aspect-ratio:540/1168;margin:0 auto;border:8px solid var(--dark);border-radius:36px;overflow:hidden;background:var(--dark);box-shadow:var(--sh)}
+.gphone>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px;transition:opacity .45s,transform .55s cubic-bezier(.3,.8,.2,1)}
+.gphone>:not(.on){opacity:0;transform:translateY(40px) scale(.94)}
+
+.deck{position:relative;height:470px;max-width:380px;margin:0 auto}
+.deck button{position:absolute;border:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh);transition:transform .5s cubic-bezier(.3,.8,.2,1)}
+.deck img{width:100%;height:auto}
+.deck .r1{top:0;left:0;width:76%;z-index:2;rotate:-2deg}.deck .r2{right:0;top:300px;width:92%;z-index:3;rotate:2deg}
+.deck button:hover{transform:translateY(-6px)}.deck .up{z-index:4}
+.rv1 .deck{margin-top:8px}
+
+.prices{display:grid;gap:12px;margin-top:8px}
+.price{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:22px;padding:18px;box-shadow:var(--sh);text-decoration:none;color:var(--ink2);transition:translate .2s}
+.price:hover{translate:0 -4px}.price:active{translate:0 1px}
+.price b{display:block;font:800 22px var(--fh);color:var(--ink)}.price small{display:block;font-size:12px;line-height:1.35}
+.price .am{font:800 34px var(--fh);color:var(--blue-d);white-space:nowrap}.price .am s{font-size:16px;color:var(--mute);font-weight:600;margin-right:7px}
+.price.best{background:linear-gradient(165deg,#4F7FEB,#3360CE);color:#fff}.price.best b,.price.best .am,.price.best .am s{color:#fff}
+@media(min-width:800px){.prices{grid-template-columns:1fr 1fr 1.2fr}}
+.fine{font-size:12.5px;color:var(--mute);text-align:center;margin:14px auto 18px}
+.faq{max-width:720px;margin:26px auto 0;display:grid;gap:9px}
+details{background:#fff;border-radius:16px;box-shadow:0 14px 30px -24px rgba(52,86,160,.7)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;font:600 14px var(--fh);color:var(--ink);border-radius:16px;transition:background .2s}
+summary::-webkit-details-marker{display:none}summary:hover{background:var(--blue4)}summary .ic{transition:rotate .25s}details[open] summary .ic{rotate:90deg}
+details p{padding:0 16px 14px;font-size:13.5px}
+.fin{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px}
+footer{position:relative;background:var(--dark);color:#d9dbe2;padding:26px 0 30px;text-align:center;font-size:12.5px}
+footer .btn{margin-bottom:14px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue-d);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
-<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
-<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
-<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
-<symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
-<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
-<symbol id="i-dish" viewBox="0 0 24 24"><circle cx="11" cy="14" r="8"/><circle cx="11" cy="14" r="4"/><path d="M19 2v3M17.5 3.5h3M21 8v2M20 9h2"/></symbol>
-<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
-</svg>
-
-<header class="topbar"><div class="tb-in">
-  <a class="brand" href="#top" aria-label="Stellas, наверх"><img src="media/logo.webp" width="32" height="32" alt="">Stellas</a>
-  <nav class="chips" id="chips" aria-label="Разделы"><a class="chip w" href="#story">История</a><a class="chip" href="#line">Станции</a><a class="chip" href="#list">Список</a><a class="chip w" href="#sheet">Задания</a><a class="chip w" href="#dela">Дела</a><a class="chip" href="#platform">Платформа</a><a class="chip w" href="#price">Цены</a></nav>
-</div></header>
-<div class="rail" id="rail" aria-hidden="true"><div class="trk"></div><div class="fill" id="railFill"></div><div id="railTicks"></div><div class="thumb" id="railThumb"><span class="tom" data-face="happy"></span></div></div>
+<div class="bgfx" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><img src="media/logo.webp" alt="" width="28" height="28">Stellas Deutsch</a><a class="btn sm" href="#ceny">Платформа</a></div><div class="prog" id="prog"></div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hcard">
-    <div class="tri" aria-hidden="true"></div>
-    <div class="wordmark" aria-hidden="true" lang="de"><span style="--i:0">H</span><span style="--i:1">ö</span><span style="--i:2">r</span><span style="--i:3">e</span><span style="--i:4">n</span></div>
-    <svg class="doodle d1" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 14c10-8 26-8 34 2M4 34c12-8 30-6 40 4"/></svg>
-    <svg class="doodle d2" viewBox="0 0 90 50" aria-hidden="true"><path d="M4 44c18-6 36-20 48-38M30 46c14-8 30-16 52-18"/></svg>
-    <svg class="doodle d3" viewBox="0 0 60 60" aria-hidden="true"><path d="M6 56C14 34 26 20 40 22c12 2 12 18 0 18-10 0-8-16 6-22"/></svg>
-    <span class="stk s1">Подкасты</span><span class="stk s2">A2 → B2</span>
-    <div class="hphone"><div class="phone"><div class="scr">
-      <div class="sbar"><b>8:10</b><i><svg viewBox="0 0 16 11" aria-hidden="true"><rect y="7" width="3" height="4" rx="1"/><rect x="4.3" y="5" width="3" height="6" rx="1"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="1"/><rect x="12.9" width="3" height="11" rx="1"/></svg></i></div>
-      <div class="play" id="hplay"><div class="pcov"><img src="media/slow_german.jpg" width="600" height="600" alt="Обложка подкаста Slow German"><img src="media/easy_german.jpg" width="600" height="600" alt="Обложка подкаста Easy German"><img src="media/was_jetzt.jpg" width="600" height="600" alt="Обложка подкаста Was jetzt?"></div>
-      <div class="pnm"><span class="lv" id="hlv">A2</span><b id="hnm" lang="de">Slow German</b></div><div class="pbar"><b></b></div><div class="pctl"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></div>
-    </div></div></div>
-  </div>
-  <div class="hmeta"><h1>Немецкие подкасты под твой уровень</h1><div><p class="lede sm">Шесть станций от A2 до B2+, к каждой задания. Под дорогу, кофе, посуду и прогулку.</p><div class="row"><a class="btn coral" href="#line">Найти свою станцию <svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a><a class="btn ghost" href="#list">Весь список</a></div></div></div>
-</div></section>
+<section class="hero"><span class="ghostL" aria-hidden="true">GLEIS</span><div class="wrap"><div class="hgrid">
+<div><h1 id="h1">Подкасты <span>по станциям</span></h1><p class="hsub">Немецкий, пока руки заняты. От A2 до B2+, с заданиями.</p><div class="cta"><a class="btn pdf" href="podcast.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Открыть PDF</a></div></div>
+<div id="heroArt"><svg class="radio" viewBox="0 0 150 96" aria-hidden="true"><path class="w" d="M20 34q-10 16 0 32"/><path class="w w2" d="M8 26q-16 24 0 48"/><path class="w" d="M130 34q10 16 0 32"/><path class="w w2" d="M142 26q16 24 0 48"/>
+<g class="body"><path d="M96 28L122 4" stroke="#2A2B31" stroke-width="4" stroke-linecap="round"/><circle cx="123" cy="4" r="5" fill="#F6C445"/><rect x="30" y="26" width="90" height="66" rx="18" fill="#5E8DF0"/><rect x="40" y="36" width="70" height="30" rx="12" fill="#fff"/><ellipse class="eye" cx="62" cy="50" rx="5" ry="7" fill="#2A2B31"/><ellipse class="eye" cx="88" cy="50" rx="5" ry="7" fill="#2A2B31"/><path d="M68 58q7 6 14 0" fill="none" stroke="#2A2B31" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="79" r="6" fill="#F6C445"/><path d="M66 75h42M66 83h42" stroke="#C8D7FA" stroke-width="4" stroke-linecap="round"/></g></svg><div class="board"><div class="bh"><span>Abfahrt · твоя кухня</span><span>Gleis</span></div><div class="brow"><time>07:30</time><img src="media/nachrichtenleicht.jpg" alt="" width="40" height="40"><b>Nachrichtenleicht<small>под кофе</small></b><span class="g">A2</span></div><div class="brow"><time>13:00</time><img src="media/easy_german.jpg" alt="" width="40" height="40"><b>Easy German<small>под посуду</small></b><span class="g">B1</span></div><div class="brow"><time>19:00</time><img src="media/der_tag.jpg" alt="" width="40" height="40"><b>Der Tag<small>на прогулке</small></b><span class="g">B2+</span></div></div></div>
+</div></div></section>
 
-<section class="sec story" id="story" data-face="sad"><div class="wrap">
-  <h2 class="mega">Я села не на <span class="hl coral">ту станцию</span></h2>
-  <div class="story3" id="storyRow"><article class="phone cur"><div class="scr"><div class="sbar"><b>8:11</b><i>●●●</i></div>
-        <div class="obar"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg><span class="prg"><b style="width:33%"></b></span><span>1/3</span></div>
-        <div class="chat"><p class="msg">Еду утром в трамвае. Дождь. Наушники.</p><p class="msg">Думаю: раз всё равно еду, пусть будет немецкий.</p><p class="msg">Включила Der Tag. Подробный разбор событий.</p><p class="msg">Слушала очень внимательно.</p><p class="msg">Дождь.</p><span class="typing"><i></i><i></i><i></i></span></div><button class="cbtn" type="button" data-next="1">Дальше</button><span class="homebar"></span></div></article><article class="phone"><div class="scr"><div class="sbar"><b>8:12</b><i>●●●</i></div>
-        <div class="obar"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg><span class="prg"><b style="width:67%"></b></span><span>2/3</span></div>
-        <div class="chat"><p class="msg">Немецкий в ушах был. В голове его не было.</p><p class="msg">Решила, что дело во мне.</p><p class="msg">Потом посмотрела на схему над дверью.</p><p class="msg">Трамвай едет по станциям. На конечную сразу никто не попадает.</p><p class="msg">А я попробовала.</p><span class="typing"><i></i><i></i><i></i></span></div><button class="cbtn" type="button" data-next="2">Дальше</button><span class="homebar"></span></div></article><article class="phone"><div class="scr"><div class="sbar"><b>8:13</b><i>●●●</i></div>
-        <div class="obar"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg><span class="prg"><b style="width:100%"></b></span><span>3/3</span></div>
-        <div class="chat"><p class="msg">Вернулась на станцию назад. Потом ещё на одну.</p><p class="msg">И нашла ту, где улавливаю, о чём речь. Но не каждое слово.</p><p class="msg">Этого хватает, чтобы не выключить.</p><p class="msg me"><span class="tom" data-face="wink"></span><span>Вот вся линия. Садись на своей.</span></p><span class="typing"><i></i><i></i><i></i></span></div><a class="cbtn" href="#line">К станциям</a><span class="homebar"></span></div></article></div>
-  <div class="dots" id="storyDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-</div></section>
+<section id="stations"><div class="wrap"><h2 class="h2">На какой <span class="bl">станции</span> ты?</h2><p class="lede">Понимаешь меньше половины? Вернись на одну назад.</p>
+<div class="stg"><div class="line" id="line"><div class="rail"><i id="fill"></i></div><svg class="train" viewBox="0 0 30 32" aria-hidden="true"><rect x="3" y="2" width="24" height="25" rx="8" fill="#F6C445"/><rect x="7" y="7" width="16" height="9" rx="3" fill="#2A2B31"/><circle cx="10" cy="21" r="2.4" fill="#2A2B31"/><circle cx="20" cy="21" r="2.4" fill="#2A2B31"/><path d="M8 27l-4 4M22 27l4 4" stroke="#2A2B31" stroke-width="2.4" stroke-linecap="round"/></svg><button class="st" type="button" aria-pressed="true" data-n="Slow German" data-img="slow_german" data-t="Медленная речь о жизни в Германии. Скажи одним предложением, о чём выпуск."><em>A2</em><span>Slow German</span></button><button class="st" type="button" aria-pressed="false" data-n="Nachrichtenleicht" data-img="nachrichtenleicht" data-t="Новости простым языком. Запиши пять слов, которые повторялись."><em>A2-B1</em><span>Nachrichtenleicht</span></button><button class="st" type="button" aria-pressed="false" data-n="Easy German" data-img="easy_german" data-t="Двое болтают о повседневном. Повтори за ними три фразы вслух."><em>B1</em><span>Easy German</span></button><button class="st" type="button" aria-pressed="false" data-n="Langsam gesprochene Nachrichten" data-img="" data-t="Новости от DW в медленном темпе. Перескажи одну из них."><em>B1-B2</em><span>Langsam gesprochene Nachrichten</span></button><button class="st" type="button" aria-pressed="false" data-n="Was jetzt?" data-img="was_jetzt" data-t="Новости DIE ZEIT в обычном темпе. Назови две темы выпуска."><em>B2</em><span>Was jetzt?</span></button><button class="st" type="button" aria-pressed="false" data-n="Der Tag" data-img="der_tag" data-t="Подробный разбор событий от Deutschlandfunk. Найди, кто с чем спорит."><em>B2+</em><span>Der Tag</span></button></div>
+<div class="det" id="det" aria-live="polite"><img src="media/slow_german.jpg" alt="" id="dimg"><div class="dw" id="dw" hidden>DW</div><div><b id="dn">Slow German</b><p id="dt">Медленная речь о жизни в Германии. Скажи одним предложением, о чём выпуск.</p></div></div></div></div></section>
 
-<section class="sec" id="line" data-face="sparkle"><div class="wrap two">
-  <div><h2 class="mega">Найди <span class="hl">свою станцию</span></h2>
-    <p class="lede">Подкасты стоят как остановки. Едешь до своей и не мучаешься дальше.</p>
-    <p class="lede sm">Станция твоя, если улавливаешь, о чём речь, но не каждое слово. Уровни примерные.</p></div>
-  <div class="board olive rv">
-    <div class="tram" id="tram"><div class="cab" id="cab" aria-hidden="true"><span class="tom" data-face="happy"></span></div><div class="rails" aria-hidden="true"></div><div class="stops" role="group" aria-label="Станции"><button type="button" data-st="0" aria-pressed="false" aria-label="Станция A2, Slow German"><i></i><span>A2</span></button><button type="button" data-st="1" aria-pressed="false" aria-label="Станция A2-B1, Nachrichtenleicht"><i></i><span>A2-B1</span></button><button type="button" data-st="2" aria-pressed="true" aria-label="Станция B1, Easy German"><i></i><span>B1</span></button><button type="button" data-st="3" aria-pressed="false" aria-label="Станция B1-B2, Langsam gesprochene Nachrichten"><i></i><span>B1-B2</span></button><button type="button" data-st="4" aria-pressed="false" aria-label="Станция B2, Was jetzt?"><i></i><span>B2</span></button><button type="button" data-st="5" aria-pressed="false" aria-label="Станция B2+, Der Tag"><i></i><span>B2+</span></button></div></div>
-    <div class="sdet" id="sdet" aria-live="polite"></div>
-    <p class="ask">Включи выпуск на пару минут. Сколько понимаешь?</p>
-    <div class="qo" id="ans"><button type="button" data-a="less">Меньше половины</button><button type="button" data-a="ok">Улавливаю, о чём речь, но не каждое слово</button></div>
-    <div class="qx" id="verd" aria-live="polite"><span class="tom" data-face="happy"></span><span id="verdT"></span></div>
-  </div>
-</div></section>
+<section id="reklama"><div class="wrap"><div class="story"><h2 class="h2">Я включала подкаст и слышала <span class="bl">один шум</span></h2>
+<p>Стою у раковины, ведущие смеются, а я поймала два слова. И переключаю на музыку.</p></div>
+<div class="story"><div class="noise" id="noise"><span class="fw"><span class="a" aria-hidden="true">бла-бла</span><span class="b" lang="de">der Termin</span></span><span class="fw"><span class="a" aria-hidden="true">шшш…</span><span class="b" lang="de">zum Beispiel</span></span><span class="fw"><span class="a" aria-hidden="true">мм?</span><span class="b" lang="de">eigentlich</span></span><span class="fw"><span class="a" aria-hidden="true">…нен</span><span class="b" lang="de">die Miete</span></span><span class="fw"><span class="a" aria-hidden="true">што?</span><span class="b" lang="de">trotzdem</span></span><span class="fw"><span class="a" aria-hidden="true">бррр</span><span class="b" lang="de">der Feierabend</span></span></div><p>Потом поняла: слово легче услышать, когда уже встречала его глазами. Теперь сначала тема, потом выпуск.</p></div></div></section>
 
-<section class="sec" id="list" data-face="happy"><div class="wrap">
-  <h2 class="mega">Весь список <span class="hl lime">с заданиями</span></h2>
-  <p class="lede">Один выпуск слушаешь три раза, и каждый раз по-новому. Отмечай, что сделала: отметки сохранятся в этом браузере.</p>
-  <div class="total"><span class="tom" data-face="sparkle" id="totTom"></span><div class="prg"><b id="totBar"></b></div><span id="totTxt">0 из 18</span></div>
-  <div class="pcs"><article class="pc rv" id="st0">
-      <div class="pch"><img class="cov" src="media/slow_german.jpg" width="600" height="600" alt="Обложка подкаста Slow German" loading="lazy"><div class="pct"><div class="tags"><span class="lv">A2</span></div><h3 lang="de">Slow German</h3></div></div>
-      <p class="use">Медленная речь, темы о жизни в Германии</p>
-      <div class="cks"><label class="ck"><input type="checkbox" data-ck="s0t0"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Просто слушай. Скажи одним предложением, о чём выпуск</span></label><label class="ck"><input type="checkbox" data-ck="s0t1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Запиши пять слов, которые повторялись</span></label><label class="ck"><input type="checkbox" data-ck="s0t2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Повтори за ведущим три фразы вслух</span></label></div>
-    </article><article class="pc rv" id="st1">
-      <div class="pch"><img class="cov" src="media/nachrichtenleicht.jpg" width="600" height="600" alt="Обложка подкаста Nachrichtenleicht" loading="lazy"><div class="pct"><div class="tags"><span class="lv">A2-B1</span><span class="deed"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg>Под кофе</span></div><h3 lang="de">Nachrichtenleicht</h3><p class="by">“новости легко”</p></div><button class="say" type="button" data-say="Nachrichtenleicht" aria-label="Послушать: Nachrichtenleicht"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg></button></div>
-      <p class="use">Новости простым языком</p>
-      <div class="cks"><label class="ck"><input type="checkbox" data-ck="s1t0"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Просто слушай. Скажи одним предложением, о чём выпуск</span></label><label class="ck"><input type="checkbox" data-ck="s1t1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Запиши пять слов, которые повторялись</span></label><label class="ck"><input type="checkbox" data-ck="s1t2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Повтори за ведущим три фразы вслух</span></label></div>
-    </article><article class="pc rv" id="st2">
-      <div class="pch"><img class="cov" src="media/easy_german.jpg" width="600" height="600" alt="Обложка подкаста Easy German" loading="lazy"><div class="pct"><div class="tags"><span class="lv">B1</span><span class="deed"><svg class="ic" aria-hidden="true"><use href="#i-dish"/></svg>Под посуду</span></div><h3 lang="de">Easy German</h3></div></div>
-      <p class="use">Разговор двух ведущих о повседневном</p>
-      <div class="cks"><label class="ck"><input type="checkbox" data-ck="s2t0"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Просто слушай. Скажи одним предложением, о чём выпуск</span></label><label class="ck"><input type="checkbox" data-ck="s2t1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Запиши пять слов, которые повторялись</span></label><label class="ck"><input type="checkbox" data-ck="s2t2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Повтори за ведущим три фразы вслух</span></label></div>
-    </article><article class="pc rv" id="st3">
-      <div class="pch"><span class="cov nocov"><span class="tom" data-face="happy"></span></span><div class="pct"><div class="tags"><span class="lv">B1-B2</span></div><h3 lang="de">Langsam gesprochene Nachrichten</h3><p class="by">DW · “медленно прочитанные новости”</p></div><button class="say" type="button" data-say="Langsam gesprochene Nachrichten" aria-label="Послушать: Langsam gesprochene Nachrichten"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg></button></div>
-      <p class="use">Новости в медленном темпе</p>
-      <div class="cks"><label class="ck"><input type="checkbox" data-ck="s3t0"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Просто слушай. Скажи одним предложением, о чём выпуск</span></label><label class="ck"><input type="checkbox" data-ck="s3t1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Запиши пять слов, которые повторялись</span></label><label class="ck"><input type="checkbox" data-ck="s3t2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Повтори за ведущим три фразы вслух</span></label></div>
-    </article><article class="pc rv" id="st4">
-      <div class="pch"><img class="cov" src="media/was_jetzt.jpg" width="600" height="600" alt="Обложка подкаста Was jetzt?" loading="lazy"><div class="pct"><div class="tags"><span class="lv">B2</span></div><h3 lang="de">Was jetzt?</h3><p class="by">DIE ZEIT · “что теперь?”</p></div><button class="say" type="button" data-say="Was jetzt?" aria-label="Послушать: Was jetzt?"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg></button></div>
-      <p class="use">Новости в обычном темпе</p>
-      <div class="cks"><label class="ck"><input type="checkbox" data-ck="s4t0"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Просто слушай. Скажи одним предложением, о чём выпуск</span></label><label class="ck"><input type="checkbox" data-ck="s4t1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Запиши пять слов, которые повторялись</span></label><label class="ck"><input type="checkbox" data-ck="s4t2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Повтори за ведущим три фразы вслух</span></label></div>
-    </article><article class="pc rv" id="st5">
-      <div class="pch"><img class="cov" src="media/der_tag.jpg" width="600" height="600" alt="Обложка подкаста Der Tag" loading="lazy"><div class="pct"><div class="tags"><span class="lv">B2+</span><span class="deed"><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg>На прогулке</span></div><h3 lang="de">Der Tag</h3><p class="by">Deutschlandfunk · “день”</p></div><button class="say" type="button" data-say="Der Tag" aria-label="Послушать: Der Tag"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg></button></div>
-      <p class="use">Подробный разбор событий</p>
-      <div class="cks"><label class="ck"><input type="checkbox" data-ck="s5t0"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Просто слушай. Скажи одним предложением, о чём выпуск</span></label><label class="ck"><input type="checkbox" data-ck="s5t1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Запиши пять слов, которые повторялись</span></label><label class="ck"><input type="checkbox" data-ck="s5t2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Повтори за ведущим три фразы вслух</span></label></div>
-    </article></div>
-  <div class="note"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg><span>Уровни примерные. Если понимаешь меньше половины, вернись на станцию назад. Подкасты ищи по названию в своём приложении.</span></div>
-</div></section>
+<section id="app"><div class="wrap"><div class="dgrid"><div class="story"><h2 class="h2">Что открываю <span class="bl">перед выпуском</span></h2><p class="lede">Платформа Stellas в Notion, прямо с телефона.</p>
+<div class="nums"><div class="num"><b data-count="340">340+</b><span>гайдов</span></div><div class="num"><b data-count="7500">7500+</b><span>слов с озвучкой</span></div><div class="num"><b data-count="100">100+</b><span>в разговорных клубах</span></div></div></div>
+<div><div class="phone" id="phone"><img src="media/mokap_iphone16_dark.webp" alt="Платформа Stellas на айфоне" width="1200" height="2460"><div class="scr"><div class="pane on"><h3>Ресурсы и режим</h3><img src="media/p_resursy.jpg" alt="Подборка ресурсов с подкастами" loading="lazy"><img src="media/p_kalendar.jpg" alt="Календарь занятий" loading="lazy"><img src="media/p_statistika.jpg" alt="Статистика занятий" loading="lazy"></div><div class="pane"><h3>Слова по темам</h3><img src="media/p_temy.jpg" alt="Темы слов с фотографиями" loading="lazy"><img src="media/p_rabota.jpg" alt="Слова для работы" loading="lazy"><img src="media/p_bolnica.jpg" alt="Слова для больницы" loading="lazy"></div><div class="pane"><h3>Повторение и экзамены</h3><img src="media/p_kartochki.jpg" alt="Карточки интервальных повторений" loading="lazy"><img src="media/p_progress.jpg" alt="Страница прогресса" loading="lazy"><img src="media/p_ekzameny.jpg" alt="Разборы экзаменов" loading="lazy"></div></div></div>
+<div class="dots" id="dots"><button class="chip" type="button" aria-pressed="true">Подкасты</button><button class="chip" type="button" aria-pressed="false">Слова</button><button class="chip" type="button" aria-pressed="false">Повторение</button></div></div></div></div></section>
 
-<section class="sec" id="sheet" data-face="wink"><div class="wrap two">
-  <div><h2 class="mega">Три <span class="hl coral">прослушивания</span></h2>
-    <ol class="vtips"><li><b>1</b><span>Просто слушай. Скажи одним предложением, о чём выпуск.</span></li><li><b>2</b><span>Запиши пять слов, которые повторялись.</span></li><li><b>3</b><span>Повтори за ведущим три фразы вслух.</span></li></ol>
-    <p class="lede sm">Листок можно заполнять прямо во время выпуска. Он никуда не отправляется и хранится только у тебя в браузере.</p></div>
-  <form class="board mint rv" id="note" autocomplete="off">
-    <label class="fl1" for="n0"><b>1. О чём выпуск</b></label><textarea id="n0" data-n="0" rows="2" placeholder="Одним предложением"></textarea>
-    <p class="fl1"><b>2. Пять слов, которые повторялись</b></p>
-    <div class="w5"><input type="text" data-n="1" maxlength="40" lang="de" autocapitalize="off" spellcheck="false" aria-label="Слово 1" placeholder="1"><input type="text" data-n="2" maxlength="40" lang="de" autocapitalize="off" spellcheck="false" aria-label="Слово 2" placeholder="2"><input type="text" data-n="3" maxlength="40" lang="de" autocapitalize="off" spellcheck="false" aria-label="Слово 3" placeholder="3"><input type="text" data-n="4" maxlength="40" lang="de" autocapitalize="off" spellcheck="false" aria-label="Слово 4" placeholder="4"><input type="text" data-n="5" maxlength="40" lang="de" autocapitalize="off" spellcheck="false" aria-label="Слово 5" placeholder="5"></div>
-    <p class="fl1"><b>3. Три фразы вслух</b></p>
-    <div class="f3"><label class="ck"><input type="checkbox" data-ck="f1"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Фраза 1</span></label><label class="ck"><input type="checkbox" data-ck="f2"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Фраза 2</span></label><label class="ck"><input type="checkbox" data-ck="f3"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Фраза 3</span></label></div>
-    <button class="btn ghost full" type="button" id="nclear"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Новый выпуск</button>
-  </form>
-</div></section>
+<section id="guides" class="center"><div class="wrap"><h2 class="h2">А это гайды <span class="bl">под чай</span></h2><p class="lede">Выбери путь и посмотри, что внутри.</p><div class="gl" id="gl"><button class="chip" type="button" aria-pressed="true" data-g="0"><i>1</i>Вокзал</button><button class="chip" type="button" aria-pressed="false" data-g="1"><i>2</i>Чтение</button><button class="chip" type="button" aria-pressed="false" data-g="2"><i>3</i>Частицы</button><button class="chip" type="button" aria-pressed="false" data-g="3"><i>4</i>Сленг</button><button class="chip" type="button" aria-pressed="false" data-g="4"><i>5</i>Идиомы</button></div><div class="gphone" id="gphone"><video class="on" muted playsinline loop preload="none" poster="media/bahn-durchsagen_1.webp" src="media/bahn-durchsagen.mp4" aria-label="Гайд: Объявления на вокзале"></video><video class="" muted playsinline loop preload="none" poster="media/lesen_1.webp" src="media/lesen.mp4" aria-label="Гайд: Чтение"></video><img class="" src="media/modalpartikeln_1.webp" alt="Гайд: Частицы живой речи" loading="lazy"><img class="" src="media/slang-de_1.webp" alt="Гайд: Разговорный сленг" loading="lazy"><img class="" src="media/idiome_1.webp" alt="Гайд: Идиомы" loading="lazy"></div></div></section>
 
-<section class="sec" id="dela" data-face="blush"><div class="wrap two rev">
-  <div><h2 class="mega">Немецкий, пока <span class="hl lav">руки заняты</span></h2>
-    <p class="lede">Я привязала подкасты к делам, чтобы не искать на них время. Посуда всё равно сама себя не помоет.</p>
-    <div class="minis one" id="deals">
-      <button type="button" class="mini" data-d="1" aria-pressed="true"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg></span><span><b>Кофе</b><span>Nachrichtenleicht, новости простым языком</span></span></button>
-      <button type="button" class="mini" data-d="2" aria-pressed="false"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-dish"/></svg></span><span><b>Посуда</b><span>Easy German, будто болтают на твоей кухне</span></span></button>
-      <button type="button" class="mini" data-d="5" aria-pressed="false"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg></span><span><b>Прогулка</b><span>Der Tag, когда хочется посложнее</span></span></button>
-    </div>
-    <div class="note mint"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Дело закончилось, подкаст выключила. Дослушивать не обязательно.</span></div></div>
-  <div class="calwrap rv"><div class="phone"><div class="scr"><div class="sbar"><b id="dtime">8:00</b><i>●●●</i></div>
-    <div class="play big"><div class="pcov"><img id="dcov" src="media/nachrichtenleicht.jpg" width="600" height="600" alt="Обложка подкаста Nachrichtenleicht"></div><div class="pnm"><span class="lv" id="dlv">A2-B1</span><b id="dnm" lang="de">Nachrichtenleicht</b></div><p class="duse" id="duse">Новости простым языком</p><div class="pbar"><b></b></div><div class="pctl"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg><span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></div>
-    <a class="cbtn" id="dgo" href="#st1">К заданиям</a><span class="homebar"></span></div></div></div>
-</div></section>
+<section class="rv1"><div class="wrap"><h2 class="h2 center">Пишут те, кто уже <span class="bl">внутри</span></h2>
+<div class="deck" id="deck"><button type="button" class="r1" aria-label="Показать этот отзыв поверх"><img src="media/figma_otzyv_02.webp" alt="Отзыв ученика о лексике и грамматике на платформе" width="900" height="1450" loading="lazy"></button><button type="button" class="r2" aria-label="Показать этот отзыв поверх"><img src="media/rv-s-nulya-dlya-postupleniya.webp" alt="Отзыв о занятиях с нуля" width="966" height="428" loading="lazy"></button></div></div></section>
 
-<section class="sec" id="words" data-face="sad"><div class="wrap two">
-  <div><h2 class="mega">Выпуск кончился. Слова <span class="hl coral">застряли</span></h2>
-    <p class="lede">Пять слов с выпуска я честно записывала. В заметки телефона, между молоком и батарейками.</p>
-    <p class="lede sm">Потом открыла этот список в магазине. Молоко купила. А слова прочитала как чужие: ни перевода, ни темы, ни понятия, когда их повторять.</p>
-    <p class="punch">Слушать я научилась. А складывать услышанное было некуда.</p></div>
-  <div class="board cyan rv" id="mess"><div class="mh"><b id="messH">Мои заметки</b><span id="messS">8 строк</span></div><div class="nl" id="nl"></div><button class="btn full" type="button" id="sortB">Разложить по местам <svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button></div>
-</div></section>
-
-<section class="sec" id="platform" data-face="sparkle"><div class="wrap two">
-  <div class="mok rv"><img src="media/mokap_iphone16_dark.webp" width="1200" height="2460" alt="Раздел “Лексика” платформы Stellas на телефоне" loading="lazy"></div>
-  <div><h2 class="mega">Теперь у них <span class="hl">есть дом</span></h2>
-    <p class="lede">Я веду немецкий в Stellas. Это платформа в Notion: слова, темы, грамматика и экзамены от A0 до C1 лежат рядом.</p>
-    <p class="lede sm">Открываю на том же телефоне, с которого слушала подкаст. Работает офлайн, поэтому дорога без связи не мешает.</p>
-    <div class="stats3"><div><b>7500+</b><span>слов с озвучкой</span></div><div><b>340+</b><span>гайдов A0–C1</span></div><div><b>100+</b><span>студентов в разговорных клубах</span></div></div>
-    <div class="row"><a class="btn coral" href="#price">Посмотреть цены <svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></div></div>
-</div></section>
-
-<section class="sec" id="day" data-face="wink"><div class="wrap">
-  <h2 class="mega">Как я слушаю <span class="hl lime">сейчас</span></h2>
-  <p class="lede">Наушники те же, трамвай тот же. Добавилась одна страница, которую я открываю до и после выпуска.</p>
-  <div class="chs"><article class="ch rv"><button type="button" class="bw" data-full="media/n-a0-srs.webp" aria-label="Увеличить экран: Слово из выпуска кладу в карточку"><img src="media/n-a0-srs.webp" width="1400" height="902" alt="Карточки слов и система интервальных повторений в Notion" loading="lazy"></button><div class="cht"><span class="num">1</span><div><h3>Слово из выпуска кладу в карточку</h3><p>Слово, перевод, уровень. Перевод скрываю и проверяю себя. Повторения идут по интервалам, и на карточке видно, что повторить сегодня.</p></div></div></article><article class="ch rv"><button type="button" class="bw" data-full="media/n-a0-lexik-topics.webp" aria-label="Увеличить экран: Перед выпуском открываю тему"><img src="media/n-a0-lexik-topics.webp" width="1400" height="916" alt="Темы лексики A0–A2 в Notion" loading="lazy"></button><div class="cht"><span class="num">2</span><div><h3>Перед выпуском открываю тему</h3><p>Деньги, отпуск, кухня, природа. Пролистала слова по теме, и в наушниках уже есть за что зацепиться.</p></div></div></article><article class="ch rv"><button type="button" class="bw" data-full="media/n-a0-home.webp" aria-label="Увеличить экран: Что послушать, смотрю на главной"><img src="media/n-a0-home.webp" width="1400" height="902" alt="Главная страница A0–A2 с подборкой ресурсов и подкастами" loading="lazy"></button><div class="cht"><span class="num">3</span><div><h3>Что послушать, смотрю на главной</h3><p>Подборка ресурсов для A0–A2: ютуб, мультфильмы, книги, подкасты и приложения. Всё на первом экране.</p></div></div></article><article class="ch rv"><button type="button" class="bw" data-full="media/n-b1-home.webp" aria-label="Увеличить экран: Еду дальше, подборка едет со мной"><img src="media/n-b1-home.webp" width="1400" height="916" alt="Главная страница B1–C1 с подборкой ресурсов и подкастами" loading="lazy"></button><div class="cht"><span class="num">4</span><div><h3>Еду дальше, подборка едет со мной</h3><p>На B1–C1 своя: фильмы, книги, подкасты. Сменилась станция, а привычка открывать одну страницу осталась.</p></div></div></article></div>
-  <div class="exam rv"><span class="tom" data-face="wow"></span><div><h3>На экзамене слушать тоже придётся</h3><p>Hören там отдельный модуль. Внутри платформы 269 разборов и 40 пробников: Goethe, telc, DTZ и ÖSD.</p></div></div>
-</div></section>
-
-<section class="sec" id="revs" data-face="blush"><div class="wrap">
-  <h2 class="mega">Не только <span class="hl lav">моя история</span></h2>
-  <p class="lede">Два сообщения от тех, кто занимается на платформе. Нажми, чтобы увеличить.</p>
-  <div class="revs"><button type="button" class="rvw rv" data-full="media/rv-s-nulya-dlya-postupleniya.webp" aria-label="Увеличить отзыв"><img src="media/rv-s-nulya-dlya-postupleniya.webp" width="966" height="428" alt="Отзыв: начала немецкий с нуля для поступления и разобралась в темах на платформе" loading="lazy"></button><button type="button" class="rvw rv" data-full="media/otzyv-leksika-grammatika.webp" aria-label="Увеличить отзыв"><img src="media/otzyv-leksika-grammatika.webp" width="900" height="1450" alt="Отзыв: понравилась подача лексики и грамматики" loading="lazy"></button></div>
-</div></section>
-
-<section class="sec" id="price" data-face="sparkle"><div class="wrap">
-  <h2 class="mega">Один билет. <span class="hl coral">Навсегда</span></h2>
-  <p class="lede">Платишь один раз. Обновления бесплатно.</p>
-  <div class="prices"><article class="pr rv"><h3>A0–A2</h3><div class="am">20 €</div><ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Для станции A2 и всех, кто до неё едет</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Грамматика, лексика, слова с озвучкой</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доступ навсегда</span></li></ul><a class="btn full" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать A0–A2</a></article><article class="pr best rv"><span class="fl2">Выгоднее</span><h3>A0–C1</h3><div class="am">30 € <s>40 €</s></div><ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Вся линия: обе платформы</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>340+ гайдов, 7500+ слов, экзамены</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Бонус: A0–A2 на украинском</span></li></ul><a class="btn full coral" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать всю линию</a></article><article class="pr rv"><h3>B1–C1</h3><div class="am">20 €</div><ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Для станций B1, B2 и дальше</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Грамматика, лексика, экзамены</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Доступ навсегда</span></li></ul><a class="btn full" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать B1–C1</a></article></div>
-  <div class="faq"><details><summary>Я пришла только за списком подкастов<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary><p>Он твой целиком, вся линия и задания выше на этой странице. Платформа нужна, когда захочется, чтобы слова из выпусков не терялись, а грамматика из услышанной фразы стала понятной.</p></details><details><summary>Что брать, если моя станция посередине?<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary><p>A2 и ниже: A0–A2. B1 и выше: B1–C1. Если ты между ними, обе вместе стоят 30 € вместо 40 €.</p></details><details><summary>Я никогда не открывала Notion<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary><p>Это обычное приложение, как заметки. Ставишь на телефон, открываешь страницу и листаешь. Работает и офлайн.</p></details><details><summary>Это подписка?<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary><p>Нет. Один платёж, доступ навсегда, обновления бесплатно.</p></details></div>
-</div></section>
-
-<section class="outro"><div class="wrap">
-  <div class="ty rv"><p class="dan">Завтра ты всё равно куда-то поедешь, сваришь кофе и помоешь посуду. Пусть в это время звучит немецкий, а новые слова едут с тобой дальше.</p><div class="row"><a class="btn coral" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Забрать платформу <svg class="ic" aria-hidden="true"><use href="#i-external-link"/></svg></a><a class="btn ghost" href="https://t.me/stellasdeutsch" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Задать вопрос</a></div><div class="big" lang="de">Bis bald</div></div>
-  <div class="board cyan rv" style="margin-top:14px;padding:0" aria-hidden="true"><div class="emos"><span class="tom sh" data-face="sad"></span><span class="tom sh" data-face="happy"></span><span class="tom sh" data-face="wow"></span><span class="tom sh" data-face="blush"></span><span class="tom sh" data-face="sparkle"></span></div></div>
-  <footer class="foot2"><a class="brand" href="#top"><img src="media/logo.webp" width="32" height="32" alt="">Stellas</a><a class="tl1" href="https://t.me/stellasdeutsch" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Telegram: @stellasdeutsch</a></footer>
-</div></section>
+<section id="ceny"><div class="wrap"><h2 class="h2 center">Выбери свой <span class="bl">билет</span></h2><p class="lede center">Один платёж, доступ навсегда, обновления бесплатно.</p>
+<div class="prices"><a class="price" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener"><span><b>A0–A2</b><small>с нуля</small></span><span class="am">20 €</span></a><a class="price" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener"><span><b>B1–C1</b><small>если база есть</small></span><span class="am">20 €</span></a><a class="price best" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener"><span><b>A0–C1</b><small>обе платформы и A0–A2 на украинском в подарок</small></span><span class="am"><s>40 €</s>30 €</span></a></div>
+<div class="faq"><details><summary>Подкасты там тоже есть?<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><p>Да, в подборке ресурсов есть раздел с подкастами. Рядом ютуб, мультфильмы, книги и приложения.</p></details><details><summary>Я не умею в Notion<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><p>Скачай приложение и открой ссылку. Дальше просто листаешь, работает и без интернета.</p></details><details><summary>Что выбрать?<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><p>Если с нуля, бери A0–A2. Если база есть, B1–C1. Весь путь сразу выгоднее.</p></details></div>
+<div class="fin"><a class="btn" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener">Взять платформу <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn blue" href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">Спросить в Telegram</a></div></div></section>
 </main>
-<dialog id="lb" aria-label="Увеличенное изображение"><button type="button" id="lbx" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><img id="lbi" alt=""></dialog>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var D = document, H = D.documentElement;
-  H.classList.add('js');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-  if(G){ G.registerPlugin(ScrollTrigger); H.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
-  var A = G && !reduce;
-  function $(s,r){ return (r||D).querySelector(s); }
-  function $$(s,r){ return Array.prototype.slice.call((r||D).querySelectorAll(s)); }
-  function icon(n){ return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
-
-  /* saved marks */
-  var KEY = 'stellas-podcast', S = {c:{}, n:[]};
-  try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o && o.c && Array.isArray(o.n)) S = o; }catch(e){}
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-
-  /* mascot in headphones */
-  var FACE = {
-    happy:'<path class="fc" d="M34 60q7 7 14 0M60 60q7 7 14 0M46 74q8 8 16 0"/>',
-    sparkle:'<circle class="k" cx="42" cy="60" r="10"/><circle class="k" cx="70" cy="63" r="10"/><path class="st" d="M42 53l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8zM70 56l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>',
-    wink:'<path class="fc" d="M34 62q7-8 14 0M60 58q7 4 14-1M44 72q9 9 18 0"/>',
-    blush:'<circle class="ch" cx="28" cy="74" r="8"/><circle class="ch" cx="86" cy="76" r="8"/><path class="fc" d="M34 63q7-8 14 0M60 63q7-8 14 0M46 74q7 7 14 0"/>',
-    sad:'<path class="fc" d="M36 58q6 5 12 1M74 58q-6 5-12 1M47 78q8-7 16 0"/>',
-    wow:'<circle class="k" cx="44" cy="58" r="4"/><circle class="k" cx="68" cy="60" r="4"/><ellipse class="k" cx="56" cy="76" rx="6" ry="8"/>'
-  };
-  function paint(el){ el.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tb" cx="58" cy="66" r="46"/><path d="M11 62C11 4 105 4 105 62" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/><rect x="2" y="52" width="17" height="32" rx="8" fill="#3F3BE0"/><rect x="97" y="52" width="17" height="32" rx="8" fill="#3F3BE0"/><g class="face">'+FACE[el.dataset.face]+'</g></svg>'; }
-  function setFace(el, f){ if(el.dataset.face === f) return; el.dataset.face = f; paint(el); }
-  $$('.tom[data-face]').forEach(paint);
-
-  /* speech */
-  var tts = 'speechSynthesis' in window;
-  if(!tts) H.classList.add('no-tts');
-  D.addEventListener('click', function(e){
-    var b = e.target.closest('[data-say]'); if(!b || !tts) return;
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(b.dataset.say), v = speechSynthesis.getVoices().find(function(x){ return /^de/i.test(x.lang); });
-    u.lang = 'de-DE'; u.rate = .88; if(v) u.voice = v;
-    b.classList.add('on'); u.onend = u.onerror = function(){ b.classList.remove('on'); };
-    speechSynthesis.speak(u);
-  });
-
-  /* rail and section chips */
-  var secs = $$('section.sec'), chips = $$('#chips .chip'), rail = $('#rail'), thumb = $('#railThumb'), fill = $('#railFill'), box = $('#railTicks'), tt = $('.tom', thumb), cur = -2;
-  secs.forEach(function(){ var t = D.createElement('i'); t.className = 'tk'; box.appendChild(t); });
-  var ticks = $$('.tk', box);
-  function docH(){ return Math.max(1, H.scrollHeight - innerHeight); }
-  function layout(){ var h = rail.clientHeight, dh = docH(); secs.forEach(function(s, i){ ticks[i].style.top = Math.min(h, (s.offsetTop - 60)/dh*h) + 'px'; }); }
-  function onScroll(){
-    var p = Math.min(1, Math.max(0, scrollY/docH())), h = rail.clientHeight, idx = -1;
-    thumb.style.transform = 'translateY('+p*h+'px)'; tt.style.transform = 'rotate('+(reduce ? 0 : p*h/14*57.3)+'deg)'; fill.style.transform = 'scaleY('+p+')';
-    secs.forEach(function(s, i){ if(s.getBoundingClientRect().top < innerHeight*.45) idx = i; });
-    if(idx === cur) return; cur = idx;
-    ticks.forEach(function(t, k){ t.classList.toggle('on', k === idx); });
-    chips.forEach(function(c){ var on = idx >= 0 && c.hash === '#'+secs[idx].id; c.classList.toggle('on', on); on ? c.setAttribute('aria-current','true') : c.removeAttribute('aria-current'); });
-    setFace(tt, idx < 0 ? 'happy' : secs[idx].dataset.face);
-  }
-  var tick = false;
-  addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(function(){ tick = false; onScroll(); }); } }, {passive:true});
-  addEventListener('resize', function(){ layout(); onScroll(); });
-  addEventListener('load', function(){ layout(); onScroll(); });
-  new ResizeObserver(layout).observe($('main'));
-  function railTo(e){ var r = rail.getBoundingClientRect(); scrollTo({top:Math.min(1, Math.max(0, (e.clientY - r.top)/r.height))*docH(), behavior:'instant'}); }
-  thumb.addEventListener('pointerdown', function(e){ e.preventDefault(); thumb.setPointerCapture(e.pointerId); rail.classList.add('drag'); });
-  thumb.addEventListener('pointermove', function(e){ if(rail.classList.contains('drag')) railTo(e); });
-  ['pointerup','pointercancel'].forEach(function(n){ thumb.addEventListener(n, function(){ rail.classList.remove('drag'); }); });
-  layout(); onScroll();
-
-  /* reveals */
-  if(A){
-    $$('.mega').forEach(function(h){
-      G.from(h, {y:34, rotation:1.5, duration:.8, ease:'power3.out', scrollTrigger:{trigger:h, start:'top 92%', once:true}});
-      G.from($$('.hl', h), {rotation:-12, scale:1.15, duration:1, ease:'elastic.out(1,.5)', delay:.2, scrollTrigger:{trigger:h, start:'top 92%', once:true}});
-    });
-    G.set('.rv', {y:40});
-    ScrollTrigger.batch('.rv', {start:'top 96%', once:true, onEnter:function(b){ G.to(b, {y:0, duration:.9, ease:'power3.out', stagger:.08, clearProps:'transform'}); }});
-  } else { $$('.rv').forEach(function(e){ e.classList.add('in'); }); }
-
-  /* hero player */
-  var HP = [['A2','Slow German'],['B1','Easy German'],['B2','Was jetzt?']], him = $$('#hplay .pcov img'), hi = 0;
-  him[0].classList.add('on');
-  if(!reduce) setInterval(function(){ if(D.hidden || scrollY > 700) return; him[0].classList.add('off'); him[hi].classList.remove('on'); hi = (hi+1)%3; him[hi].classList.add('on'); $('#hlv').textContent = HP[hi][0]; $('#hnm').textContent = HP[hi][1]; }, 2600);
-
-  /* story */
-  var phones = $$('#storyRow .phone'), dots = $$('#storyDots i');
-  phones.forEach(function(ph){
-    var chat = $('.chat', ph), msgs = $$('.msg', chat), shown = false;
-    if(reduce){ msgs.forEach(function(m){ m.classList.add('v'); }); return; }
-    new IntersectionObserver(function(es){ if(shown || !es[0].isIntersecting) return; shown = true;
-      msgs.forEach(function(m, i){
-        setTimeout(function(){ chat.classList.add('typingon'); }, i*900);
-        setTimeout(function(){ chat.classList.remove('typingon'); m.classList.add('v'); if(A) G.from(m, {scale:.6, y:14, duration:.5, ease:'back.out(2)'}); }, i*900 + 500);
-      });
-    }, {threshold:.4}).observe(ph);
-  });
-  $$('[data-next]').forEach(function(b){ b.onclick = function(){ var k = +b.dataset.next; phones.forEach(function(p, i){ p.classList.toggle('cur', i === k); }); dots.forEach(function(d, i){ d.classList.toggle('on', i === k); }); if(A) G.from(phones[k], {x:60, rotation:3, duration:.6, ease:'power3.out', clearProps:'transform'}); }; });
-
-  /* line: data is read from the cards, so the text lives in one place */
-  var POD = $$('.pc').map(function(c){ var cv = $('.cov', c); return {lv:$('.lv', c).textContent, nm:$('h3', c).textContent, use:$('.use', c).textContent, img:cv.tagName === 'IMG' ? cv.getAttribute('src') : ''}; });
-  var st = 2;
-  function cov(p){ return p.img ? '<img class="cov" src="'+p.img+'" width="600" height="600" alt="Обложка подкаста '+p.nm+'">' : '<span class="cov nocov"><span class="tom" data-face="happy"></span></span>'; }
-  function station(i){
-    st = i; var p = POD[i];
-    $('#tram').style.setProperty('--s', i);
-    $$('[data-st]').forEach(function(b, k){ b.setAttribute('aria-pressed', k === i); });
-    $('#sdet').innerHTML = cov(p) + '<div><b lang="de">'+p.nm+'</b><span class="u">'+p.lv+'. '+p.use+'</span></div>';
-    $$('#sdet .tom').forEach(paint);
-    $$('#ans button').forEach(function(b){ b.classList.remove('ok'); }); $('#verd').classList.remove('on');
-  }
-  $$('[data-st]').forEach(function(b){ b.onclick = function(){ station(+b.dataset.st); }; });
-  $$('#ans button').forEach(function(b){ b.onclick = function(){
-    var less = b.dataset.a === 'less', t, face = 'sparkle', from = st;
-    if(less && st > 0){ station(st - 1); t = 'Вернись на станцию назад: <b>'+POD[st].nm+'</b>, '+POD[st].lv+'. Трамвай уже там, проверь себя ещё раз.'; face = 'wink'; }
-    else if(less){ t = 'Это первая станция, назад по линии некуда. Сначала собери базу, а сюда вернись позже. <a href="#platform">Где я держу базу</a>'; face = 'blush'; }
-    else t = 'Это твоя станция. Дальше можно не мучиться. <a href="#st'+st+'">К заданиям для '+POD[st].nm+'</a>';
-    if(st === from) b.classList.add('ok');
-    $('#verdT').innerHTML = t; setFace($('#verd .tom'), face); $('#verd').classList.add('on');
-    if(A) G.from('#verd', {y:14, duration:.4, ease:'power3.out', clearProps:'transform'});
-  }; });
-  station(2);
-
-  /* marks */
-  function total(){ var all = $$('.pcs input'), n = all.filter(function(x){ return x.checked; }).length; $('#totTxt').textContent = n+' из '+all.length; $('#totBar').style.transform = 'scaleX('+n/all.length+')'; setFace($('#totTom'), n === all.length ? 'wow' : 'sparkle'); }
-  $$('[data-ck]').forEach(function(c){ c.checked = !!S.c[c.dataset.ck]; c.onchange = function(){ if(c.checked) S.c[c.dataset.ck] = 1; else delete S.c[c.dataset.ck]; save(); total(); }; });
-  total();
-
-  /* episode sheet */
-  $('#note').addEventListener('submit', function(e){ e.preventDefault(); });
-  $$('[data-n]').forEach(function(f){ f.value = S.n[+f.dataset.n] || ''; f.oninput = function(){ S.n[+f.dataset.n] = f.value; save(); if(!sorted) notes(); }; });
-  $('#nclear').onclick = function(){ S.n = []; $$('[data-n]').forEach(function(f){ f.value = ''; }); $$('#note [data-ck]').forEach(function(c){ c.checked = false; delete S.c[c.dataset.ck]; }); save(); sorted = false; notes(); };
-
-  /* deeds */
-  var TIME = {1:'8:00', 2:'14:20', 5:'19:30'};
-  $$('[data-d]').forEach(function(b){ b.onclick = function(){
-    var i = +b.dataset.d, p = POD[i], im = $('#dcov');
-    $$('[data-d]').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-    im.src = p.img; im.alt = 'Обложка подкаста '+p.nm; $('#dlv').textContent = p.lv; $('#dnm').textContent = p.nm; $('#duse').textContent = p.use; $('#dtime').textContent = TIME[i]; $('#dgo').setAttribute('href', '#st'+i);
-    if(A) G.fromTo(im, {scale:1.15, rotation:3}, {scale:1, rotation:0, duration:.7, ease:'power3.out'});
-  }; });
-
-  /* words: the reader's own five, or the five seen on the platform screen */
-  var sorted = false, DEMO = [['die Umwelt','окружающая среда'],['die Meinung','мнение'],['einkaufen','делать покупки'],['vermeiden','избегать'],['widersprechen','возражать']];
-  function words(){ var w = S.n.slice(1, 6).map(function(x){ return (x || '').trim(); }).filter(Boolean); return w.length ? w.map(function(x){ return [x, '']; }) : DEMO; }
-  function line(cls, t, em){ var d = D.createElement('div'); d.className = cls; var s = D.createElement('span'); s.textContent = t; d.appendChild(s); if(em){ var e = D.createElement('em'); e.textContent = em; d.appendChild(e); } return d; }
-  function notes(){
-    var w = words(), nl = $('#nl'), own = w !== DEMO, list;
-    nl.textContent = ''; nl.classList.toggle('done', sorted);
-    if(sorted) list = w.map(function(x){ return line('w', x[0], x[1] || 'карточка: перевод, уровень, повторение'); }).concat(line('g', 'Магазин: молоко, батарейки, губки'));
-    else { list = w.map(function(x){ return line('w', x[0], ''); }); list.splice(1, 0, line('', 'молоко')); list.splice(3, 0, line('', 'батарейки')); list.push(line('', 'губки')); }
-    list.forEach(function(x){ nl.appendChild(x); });
-    $('#messH').textContent = sorted ? 'Карточки отдельно, покупки отдельно' : 'Мои заметки';
-    $('#messS').textContent = sorted ? '' : own ? 'с твоими словами' : '';
-    $('#sortB').innerHTML = sorted ? 'Вернуть как было ' + icon('rotate-ccw') : 'Разложить по местам ' + icon('shuffle');
-  }
-  $('#sortB').onclick = function(){ sorted = !sorted; notes(); if(A) G.from('#nl > div', {y:24, rotation:function(i){ return i%2 ? 4 : -4; }, duration:.6, ease:'back.out(1.8)', stagger:.05, clearProps:'transform'}); };
-  notes();
-
-  /* lightbox */
-  var lb = $('#lb'), li = $('#lbi');
-  $$('[data-full]').forEach(function(b){ b.onclick = function(){ li.src = b.dataset.full; li.alt = $('img', b).alt; lb.showModal(); }; });
-  $('#lbx').onclick = function(){ lb.close(); };
-  lb.onclick = function(e){ if(e.target === lb) lb.close(); };
-});
-
-</script>
+<footer><div class="wrap"><a class="btn pdf" href="podcast.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Открыть PDF</a><p>Stellas Deutsch · подкасты по станциям</p></div></footer>
+<script src="assets/gsap.js"></script><script src="assets/app.js"></script>
 </body></html>
